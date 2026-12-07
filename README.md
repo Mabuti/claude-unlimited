@@ -1,11 +1,17 @@
-# This project is now Tokenwell
+# Claude Unlimited is deprecated — it continues as Tokenwell
 
-Claude Unlimited has been renamed **Tokenwell** and moved to a new repository:
+**Claude Unlimited is deprecated and is no longer supported or maintained.** It will receive no
+further fixes, features or security updates.
+
+Development continues as **Tokenwell**, in a new repository:
 
 **https://github.com/Mabuti/tokenwell**
 
-This repository is archived and receives no further updates. Its history and releases (up to
-`v1.3.1.11`) are kept here as a record.
+**[Migrate to Tokenwell](https://github.com/Mabuti/tokenwell/blob/main/docs/migrating-from-claude-unlimited.md)**
+— the step-by-step migration guide.
+
+This repository is archived. Its history and releases are kept here as a record only. Please open
+issues and pull requests against Tokenwell, not here.
 
 ## Upgrading an existing install
 
@@ -19,11 +25,12 @@ On Windows, use the PowerShell one-liner in the Tokenwell README.
 
 The installer backs up `~/.claude-unlimited` first, then moves your data to `~/.tokenwell`, keeps your
 accounts and usage history, and replaces the old login service with the new one. The `cu` and
-`claude-unlimited` commands keep working alongside the new `tokenwell` and `tw` commands. See
-"Upgrading from Claude Unlimited" in the Tokenwell README for the details.
+`claude-unlimited` commands keep working alongside the new `tokenwell` and `tw` commands. See the
+[migration guide](https://github.com/Mabuti/tokenwell/blob/main/docs/migrating-from-claude-unlimited.md)
+and "Upgrading from Claude Unlimited" in the Tokenwell README for the details.
 
-The built-in updater of older versions looks for releases in this repository, so it will not find
-Tokenwell releases. Reinstall once with the command above.
+The built-in updater of Claude Unlimited looks for releases in this repository only, so it will never
+install Tokenwell. Reinstall once with the command above.
 
 ## License
 
