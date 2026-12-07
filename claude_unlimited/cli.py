@@ -117,6 +117,7 @@ def _wait_for_version(host: str, port: int, expected: str, timeout: float = 20.0
 def _banner() -> None:
     print(f"Claude Unlimited {__version__}")
     print("=" * (18 + len(__version__)))
+    print("Claude Unlimited is deprecated and no longer maintained; it continues as Tokenwell: https://github.com/Mabuti/tokenwell", file=sys.stderr)
 
 
 class _LauncherStatus(NamedTuple):
@@ -180,7 +181,6 @@ def _cli_launcher_status() -> _LauncherStatus:
 
 
 def doctor() -> int:
-    print("Claude Unlimited is deprecated and no longer maintained; it continues as Tokenwell: https://github.com/Mabuti/tokenwell", file=sys.stderr)
     _banner()
     ok = True
 
@@ -285,7 +285,6 @@ def doctor() -> int:
 
 
 def status() -> int:
-    print("Claude Unlimited is deprecated and no longer maintained; it continues as Tokenwell: https://github.com/Mabuti/tokenwell", file=sys.stderr)
     _banner()
     s = daemon_installer.status()
     if not s["installed"]:

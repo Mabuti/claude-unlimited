@@ -55,7 +55,7 @@ def test_status_notice_uses_stderr_without_changing_stdout(monkeypatch, capsys):
     monkeypatch.setattr(daemon_installer, "status", lambda: {"installed": False, "running": False, "pid": None})
     assert cli.status() == 0
     captured = capsys.readouterr()
-    assert captured.err.strip() == CLI_NOTICE
+    assert captured.err.splitlines().count(CLI_NOTICE) == 1
     assert captured.out.startswith(f"Claude Unlimited {cli.__version__}\n")
     assert captured.out.endswith(
         "Not installed as a background service. Run `claude-unlimited install` to have it start automatically on login, "
@@ -71,6 +71,13 @@ def test_doctor_notice_uses_stderr_without_changing_stdout(monkeypatch, capsys, 
     monkeypatch.setattr("claude_unlimited.config.CONFIG_FILE", tmp_path / "config.json")
     assert cli.doctor() == 0
     captured = capsys.readouterr()
-    assert captured.err.strip() == CLI_NOTICE
+    assert captured.err.splitlines().count(CLI_NOTICE) == 1
     assert "Claude Unlimited is deprecated" not in captured.out
     assert "Result: READY\n" in captured.out
+
+
+def test_banner_prints_deprecation_notice_to_stderr(capsys):
+    cli._banner()
+    captured = capsys.readouterr()
+    assert captured.out == f"Claude Unlimited {cli.__version__}\n{'=' * (18 + len(cli.__version__))}\n"
+    assert captured.err == CLI_NOTICE + "\n"
